@@ -3,7 +3,11 @@ import { ReadingsModel } from "../models/readingsModel.js";
 export const ReadingsController = {
   async list(req, res) {
     try {
-      const data = await ReadingsModel.list();
+      // Ambil query params untuk pagination
+      const page = parseInt(req.query.page) || 1;
+      const limit = parseInt(req.query.limit) || 10;
+      
+      const data = await ReadingsModel.list(page, limit);
       res.json(data);
     } catch (error) {
       res.status(500).json({ error: error.message });

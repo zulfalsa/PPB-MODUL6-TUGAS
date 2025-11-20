@@ -1,16 +1,29 @@
 import { BACKEND_URL } from "./config.js";
+import { supabase } from "./supabase.js"; 
+
+async function getAuthToken() {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.access_token;
+}
 
 async function request(path, options = {}) {
   if (!BACKEND_URL) {
     throw new Error("BACKEND_URL is not set in app.json");
   }
 
+  const token = await getAuthToken();
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {}),
+  };
+
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
   const response = await fetch(`${BACKEND_URL}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
     ...options,
+    headers,
   });
 
   if (!response.ok) {
@@ -22,8 +35,8 @@ async function request(path, options = {}) {
 }
 
 export const Api = {
-  getSensorReadings() {
-    return request("/api/readings");
+  getSensorReadings(page = 1, limit = 10) {
+    return request(`/api/readings?page=${page}&limit=${limit}`);
   },
   getThresholds() {
     return request("/api/thresholds");

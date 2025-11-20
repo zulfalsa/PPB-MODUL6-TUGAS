@@ -7,18 +7,20 @@ function normalize(row) {
   return {
     ...row,
     temperature: row.temperature === null ? null : Number(row.temperature),
-    threshold_value:
-      row.threshold_value === null ? null : Number(row.threshold_value),
+    threshold_value: row.threshold_value === null ? null : Number(row.threshold_value),
   };
 }
 
 export const ReadingsModel = {
-  async list() {
+  async list(page = 1, limit = 10) {
+    const from = (page - 1) * limit;
+    const to = from + limit - 1;
+
     const { data, error } = await supabase
       .from(TABLE)
       .select("id, temperature, threshold_value, recorded_at")
       .order("recorded_at", { ascending: false })
-      .limit(100);
+      .range(from, to); // Fitur Pagination
 
     if (error) throw error;
     return data.map(normalize);
@@ -38,16 +40,13 @@ export const ReadingsModel = {
 
   async create(payload) {
     const { temperature, threshold_value } = payload;
-
     if (typeof temperature !== "number") {
       throw new Error("temperature must be a number");
     }
-
     const newRow = {
       temperature,
       threshold_value: threshold_value ?? null,
     };
-
     const { data, error } = await supabase
       .from(TABLE)
       .insert(newRow)

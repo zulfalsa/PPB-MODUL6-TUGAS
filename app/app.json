@@ -29,14 +29,19 @@
       "favicon": "./assets/favicon.png"
     },
     "extra": {
-      "backendUrl": "http://192.168.43.112:5000",
+      "backendUrl": "http://192.168.43.112:5000", 
       "mqtt": {
         "brokerUrl": "wss://broker.hivemq.com:8884/mqtt",
         "topic": "ppb/kel30/iot/temperature"
+      },
+      "supabase": {
+        "url": "https://kzbwthidjimzhmgrvust.supabase.co",
+        "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Ynd0aGlkamltemhtZ3J2dXN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI3MDY3OTAsImV4cCI6MjA3ODI4Mjc5MH0.KGSDKZ9EQ6UrI0_59xAFAp6g35W943MaYuSLgtEYkt4"
       }
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ]
   }
 }
