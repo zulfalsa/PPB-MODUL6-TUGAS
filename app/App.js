@@ -47,7 +47,7 @@ function CustomSplashScreen({ onFinish }) {
     <View style={styles.splashContainer}>
       <StatusBar hidden />
       <Animated.View style={{ opacity: fadeAnim, transform: [{ scale: scaleAnim }], alignItems: 'center' }}>
-        <Image source={require('./assets/icon.png')} style={styles.splashImage} />
+        <Image source={require('./assets/splash-icon.png')} style={styles.splashImage} />
         <Text style={styles.splashText}>IOTWatch</Text>
         <Text style={styles.splashSubText}>Monitoring System v1.0</Text>
       </Animated.View>
